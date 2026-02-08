@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Proposal Day 💍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(120deg,#667eea,#43cea2,#185a9d,#764ba2);
+  background-size:400% 400%;
+  animation:bgMove 15s ease infinite;
+  color:white;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:28px;
+  transition:opacity .8s ease, transform .8s ease;
+}
+
+.hidden{opacity:0;pointer-events:none;transform:scale(1.05);}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.7rem;
+  margin-bottom:18px;
+}
+
+p{
+  font-size:1.15rem;
+  max-width:620px;
+  line-height:1.75;
+  margin-bottom:22px;
+}
+
+button{
+  background:white;
+  color:#333;
+  border:none;
+  padding:14px 36px;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  margin:10px;
+  transition:all .25s ease;
+}
+
+button:hover{
+  transform:translateY(-4px) scale(1.08);
+  box-shadow:0 14px 30px rgba(0,0,0,.35);
+}
+
+/* YES button playful hover */
+#yesBtn{
+  animation:floatYes 3s ease-in-out infinite;
+}
+#yesBtn:hover{
+  transform:translateY(-10px) rotate(-2deg) scale(1.1);
+}
+@keyframes floatYes{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+  100%{transform:translateY(0);}
+}
+
+/* Proposal video */
+.proposal{background:black;}
+video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.6;
+}
+
+.proposal-content{
+  position:relative;
+  z-index:3;
+  animation:fadeIn 1.8s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Final page */
+.final{
+  background:linear-gradient(135deg,#43cea2,#185a9d,#6a11cb);
+}
+
+.badge{
+  background:rgba(255,255,255,.25);
+  padding:10px 24px;
+  border-radius:20px;
+  margin:12px 0;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c6db9b6b1.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="intro">
+  <h1>Hey Alfiya ❤️</h1>
+  <p>I made this because some feelings deserve time.</p>
+  <button id="startBtn">Okay… I’m listening 😌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="msg1">
+  <p id="msg1Text"></p>
+  <button id="msg1Btn" class="hidden">Take your time… 💭</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="msg2">
+  <p id="msg2Text"></p>
+  <button id="msg2Btn" class="hidden">And that’s not all ❤️</button>
+</div>
+
+<!-- REFLECTION -->
+<div class="page hidden" id="reflection">
+  <h1>Do you know what you became to me?</h1>
+  <p>
+    My calm.<br>
+    My motivation.<br>
+    The reason ordinary days feel special.
+  </p>
+  <button id="toProposal">Look at me now 💕</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="page proposal hidden" id="proposal">
+  <video autoplay muted loop>
+    <source src="https://cdn.coverr.co/videos/coverr-couple-watching-the-sunset-9585/1080p.mp4">
+  </video>
+
+  <div class="proposal-content">
+    <h1>I Love You ❤️</h1>
+    <p>You are my comfort, my chaos, my happiness, and my home.</p>
+    <h1>Will You Marry Me? 💍</h1>
+
+    <button id="yesBtn">YES 😭❤️</button>
+    <button id="noBtn">No 🙄</button>
+
+    <p style="margin-top:20px;">
+      — Yours always,<br><strong>Kamran Shaikh</strong>
+    </p>
+  </div>
+</div>
+
+<!-- FINAL PROPOSAL DAY -->
+<div class="page final hidden" id="final">
+  <h1>Proposal Day 💍</h1>
+  <div class="badge">Officially Us • Forever Begins Today</div>
+
+  <p>
+    This isn’t just a yes.<br>
+    It’s the start of a lifetime of choosing each other,
+    every single day.
+  </p>
+
+  <p>
+    From today onwards, you’re stuck with me —
+    in love, laughter, arguments,
+    and all the beautiful chaos ahead.
+  </p>
+
+  <p><strong>Ab toh shot hai bete 😏❤️</strong></p>
+
+  <button id="shareBtn">mujhe whatsapp pe batao aapka answer jaldi se 💚</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const music=document.getElementById("music");
+const pages={
+  intro:intro,
+  msg1:msg1,
+  msg2:msg2,
+  reflection:reflection,
+  proposal:proposal,
+  final:final
+};
+
+function show(from,to){
+  pages[from].classList.add("hidden");
+  pages[to].classList.remove("hidden");
+}
+
+function startMusic(){
+  music.volume=0;
+  music.play();
+  let v=0;
+  const f=setInterval(()=>{
+    if(v<0.7){v+=0.02;music.volume=v;}
+    else clearInterval(f);
+  },100);
+}
+
+const t1=`Life wasn’t at its best when I found you,
+but it was exactly when things started feeling lighter.
+Somewhere between conversations and laughs,
+you quietly became my favourite part of every day.`;
+
+const t2=`You brought happiness into my life in ways you may not even realise.
+You motivated me through every phase,
+kept me cheerful,
+and always made me feel like a priority — while still troubling me just enough.`;
+
+function type(el,text,btn){
+  let i=0;
+  el.textContent="";
+  const t=setInterval(()=>{
+    el.textContent=text.slice(0,i++);
+    if(i>text.length){
+      clearInterval(t);
+      btn.classList.remove("hidden");
+    }
+  },35);
+}
+
+startBtn.onclick=()=>{
+  startMusic();
+  show("intro","msg1");
+  type(msg1Text,t1,msg1Btn);
+};
+
+msg1Btn.onclick=()=>{
+  show("msg1","msg2");
+  type(msg2Text,t2,msg2Btn);
+};
+
+msg2Btn.onclick=()=>show("msg2","reflection");
+toProposal.onclick=()=>show("reflection","proposal");
+
+yesBtn.onclick=()=>show("proposal","final");
+
+noBtn.onmouseover=()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.top=Math.random()*80+"%";
+  noBtn.style.left=Math.random()*80+"%";
+};
+
+shareBtn.onclick=()=>{
+  const msg=encodeURIComponent(
+    "💍 Proposal Day 💍\n\nI said YES (shayad galti se) ❤️\nForever begins today as it began last year.\n\n— Alfiya & Kamran ❤️"
+  );
+  window.open("https://wa.me/917304691807?text="+msg,"_blank");
+};
+
+});
+</script>
+
+</body>
+</html>
